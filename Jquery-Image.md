@@ -71,3 +71,19 @@ $obj->loadByCod($cod);
 $obj->objJqueryimage()->Delete();
 ```
 *Atenção para o caso de possuir várias associações, em alguns casos não é necessário excluir o registro associado. Como o caso de categorias, para isto, mantenha comentado - ou exclua - códigos de exclusão associadas que não devem ser usados.
+
+# Funções do dbJqueryimage
+### dbJqueryimage::InserirByFileImagems($Conexao, $FormFieldNome, $die = false)
+Insere uma imagem através de um controle de formulário do tipo $form->fileImagems.
+
+$Conexao: Conexão iniciada nas configurações, apenas enviar o atributo.
+
+$FormFieldNome: Parâmetro $name do $form->fileImagems.
+
+### dbJqueryimage::UpdateByFileImagems($Conexao, $FormFieldNome, $die = false)
+Semelhante a função que insere, está altera o arquivo já existente.
+
+### dbJqueryimage::Existe($Conexao, $cod)
+Retorna verdadeiro caso a imagem exista e falso caso a imagem não exista.
+
+$cod: Código da imagem a verificar se existe ou não.
