@@ -1,0 +1,17 @@
+O Jquery Image é o recurso de imagens do sistema Jquery Cms. Será necessário adicionar um relacionamento no banco de dados.
+![Relacionamento](https://da04e8f1-a-62cb3a1a-s-sites.googlegroups.com/site/jquerycms/home/jquery-image.png?attachauth=ANoY7co9vGhjZvEB4eIYALAhfx0IwDW49gMkMqV2VN44ygQKrVhBqujmCZEuUPB4ecJEd0YBT7PHTVbqrVFw7Gd9B8BxVSJM6Ga7gZTsY-e9WoJQv1J2AMUDB9DFE4WfAE-hDuVVggf_nTT1J_pq84k0T2QFI8v-mqauy5oMsCgZO1tw9h1KOoxYhWvENN9H-5eWq0QiWKhEbc1GFVm1OlUtNaY0WWO8Qg%3D%3D&attredirects=0)
+
+# Alterando o admin
+
+## Inserir
+_Post_
+No post mova a linha que define a imagem para 
+```
+if (count($_POST) > 0) {	
+    //[...]
+    try {
+        $registro->setJqueryimage(dbJqueryimage::UpdateByFileImagems($Conexao, 'jqueryimage'));
+```
+
+
+_Form_
