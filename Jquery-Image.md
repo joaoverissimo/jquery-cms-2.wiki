@@ -4,8 +4,9 @@ O Jquery Image é o recurso de imagens do sistema Jquery Cms. Será necessário 
 # Alterando o admin
 
 ## Inserir
-_Post_
-No post mova a linha que define a imagem para 
+### _Post_
+No post mova a linha que define a imagem para o bloco try. Com isso erros serão capturados pelo catch e exibidos na $msg para o usuário.
+Além disso, altere o 'issetpostInteger' para a função dbJqueryimage::UpdateByFileImagems. Esta função possui dois parâmetros, o primeiro é a conexão e o segundo é o parâmetro $name do $form->fileImagems.
 ```
 if (count($_POST) > 0) {	
     //[...]
@@ -14,4 +15,4 @@ if (count($_POST) > 0) {
 ```
 
 
-_Form_
+### _Form_
