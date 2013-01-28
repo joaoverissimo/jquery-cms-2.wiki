@@ -4,6 +4,7 @@ O Jquery Image é o recurso de imagens do sistema Jquery Cms. Será necessário 
 # Alterando o admin
 
 ## Inserir
+Arquivo adm/ _tablename_ /inserir.php.
 ### _Post_
 No post mova a linha que define a imagem para o bloco try. Com isso erros serão capturados pelo catch e exibidos na $msg para o usuário.
 
@@ -27,6 +28,7 @@ $form->fileImagems(__('blog.jqueryimage'), 'jqueryimage', $registro->getJqueryim
 ```
 
 ## Editar
+Arquivo adm/ _tablename_ /editar.php.
 ### _Post_
 Semelhante a inserir, com diferença que a função a ser chamada será dbJqueryimage::UpdateByFileImagems.
 ```
@@ -44,3 +46,28 @@ $form = new autoform2();
     
 $form->fileImagems(__('blog.jqueryimage'), 'jqueryimage', $registro->getJqueryimage(), 0);
 ```
+
+## Index - Lista
+Arquivo adm/ _tablename_ /templates/lista.html.
+Altere a td que possui o valor 'getJqueryimage' para `<img src="objJqueryimage->getSrc(100,70)" />`.
+```
+<repeat>
+        <tr>
+            <td>getCod</td>
+            [..]
+            <td><img src="objJqueryimage->getSrc(100,70)" /></td>
+```
+
+## Deletar
+Quando deletar um registro que possui uma Jquery Image será necessário também excluir o registro e o arquivo associados. Para isto, realize a operação no seguinte arquivo:
+
+/jquerycms/lib/dataClass/db _Tablename_ .php
+
+Bastando apenas descomentar o código da função Deletar.
+```
+$obj = new obj _Tablename_ ($Conexao);
+$obj->loadByCod($cod);
+        
+$obj->objJqueryimage()->Delete();
+```
+*Atenção para o caso de possuir várias associações, em alguns casos não é necessário excluir o registro associado. Como o caso de categorias, para isto, mantenha comentado - ou exclua - códigos de exclusão associadas que não devem ser usados.
