@@ -6,6 +6,7 @@ O Jquery Image é o recurso de imagens do sistema Jquery Cms. Será necessário 
 ## Inserir
 ### _Post_
 No post mova a linha que define a imagem para o bloco try. Com isso erros serão capturados pelo catch e exibidos na $msg para o usuário.
+
 Além disso, altere o 'issetpostInteger' para a função dbJqueryimage::UpdateByFileImagems. Esta função possui dois parâmetros, o primeiro é a conexão e o segundo é o parâmetro $name do $form->fileImagems.
 ```
 if (count($_POST) > 0) {	
@@ -14,5 +15,7 @@ if (count($_POST) > 0) {
         $registro->setJqueryimage(dbJqueryimage::UpdateByFileImagems($Conexao, 'jqueryimage'));
 ```
 
-
 ### _Form_
+No formulário altere o campo $form->selectDb para um $form->fileImagems.
+
+$form->fileImagems possui 4 parâmetros principais: 1) $label o texto do label do campo, por padrão será internacionalizado pela função __(). 2) $name o nome do controle, deve ser o mesmo usado no segundo parâmetro de dbJqueryimage::UpdateByFileImagems; 3) $value o valor do campo, deve ser $registro->getJqueryimage(); 4) $validate se o campo será requerido ou não, para inserções recomenda-se que seja obrigatório.
