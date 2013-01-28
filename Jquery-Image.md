@@ -87,3 +87,21 @@ Semelhante a função que insere, está altera o arquivo já existente.
 Retorna verdadeiro caso a imagem exista e falso caso a imagem não exista.
 
 $cod: Código da imagem a verificar se existe ou não.
+
+# Funções do objJqueryimage
+### getRewriteUrl($fullUrl = false)
+Retorna a imagem em tamanho real.
+
+### getSrc($width = 100, $height = 70, $crop = 1, $fullUrl = false)
+Obtém o a url da imagem de acordo com os parâmetros:
+
+$width: largura da imagem;
+$height: altura da imagem;
+$crop: se deve ser realizado um crop ou não (1 = sim; 2 = não);
+$fullUrl: se deve ser retornada a url completa.
+
+### getFileName()
+Obtém o nomo do arquivo físico.
+
+### getExiste()
+Verifica se o arquivo físico existe.
