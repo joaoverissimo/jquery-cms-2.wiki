@@ -1,0 +1,1 @@
+Welcome to the jquery-cms-2 wiki!
