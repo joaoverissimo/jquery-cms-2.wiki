@@ -88,6 +88,10 @@ Retorna verdadeiro caso a imagem exista e falso caso a imagem não exista.
 
 $cod: Código da imagem a verificar se existe ou não.
 
+
+### dbJqueryimage::Clonar($Conexao, $cod)
+Clona uma imagem para outro código. Pode ser usado quando existe uma necessidade de inserir uma imagem pré-cadastrada que será editada futuramente. Por exemplo, a foto de um usuário, o comportamento inicial é inserir uma imagem previamente conhecida pelo sistema, porem, poderá ser alterada futuramente não alterando a original.
+
 # Funções do objJqueryimage
 ### getRewriteUrl($fullUrl = false)
 Retorna a imagem em tamanho real.
@@ -105,6 +109,3 @@ Obtém o nomo do arquivo físico.
 
 ### getExiste()
 Verifica se o arquivo físico existe.
-
-### Clonar($Conexao, $cod)
-Clona uma imagem para outro código. Pode ser usado quando existe uma necessidade de inserir uma imagem pré-cadastrada que será editada futuramente. Por exemplo, a foto de um usuário, o comportamento inicial é inserir uma imagem previamente conhecida pelo sistema, porem, poderá ser alterada futuramente não alterando a original.
