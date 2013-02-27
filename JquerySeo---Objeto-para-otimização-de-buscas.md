@@ -75,3 +75,48 @@ A busca será realizada pelo arquivo `\seobusca.php`, que recebe o parâmetro **
 Para buscas com url, é possível ativar o mod_rewrite: `RewriteRule ^busca/([a-z0-9-]+)/?$ /seobusca.php?url=$1 [NC]`, após esta configuração, acessar o arquivo `\jquerycms\dataObj\objJqueryseopalavra.php` e marcar alterar para true o resultado da função **ativarRewriteEngine**.
 
 Observe que para funcionar, o obj notícia deve possuir descomentado o método **getRewriteUrl**.
+
+## A página de detalhes
+O objJquerySeo possuí dois métodos importantes para o detalhe da página:
+
+### getHeadTags
+A ser usado no head, renderizará as tags e metas: title, meta name='keywords', meta name='description' e link rel='canonical'.
+
+Use: 
+```
+<!DOCTYPE HTML>
+<html>
+    <head>
+    <?php echo $objNoticia->objSeo()->getHeadTags("titulo caso jqueryseo.titulo seja em branco", $objNoticia->getRewriteUrl(true)); ?>
+```
+
+### getKeysCloud
+Obtém a nuvem de tags. Observe que sera adicionado a classe size1 a size7 de acordo com a frequência (count) da palavra chave.
+Use:
+```
+<?php echo $obj->objSeo()->getKeysCloud(true); ?>
+<style>
+.seo_cloud li {display: inline-block; margin-right: 10px;}
+.seo_cloud li .size1 {font-size: 10px;}
+.seo_cloud li .size2 {font-size: 12px;}
+.seo_cloud li .size3 {font-size: 14px;}
+.seo_cloud li .size4 {font-size: 16px;}
+.seo_cloud li .size5 {font-size: 18px;}
+.seo_cloud li .size6 {font-size: 20px;}
+.seo_cloud li .size7 {font-size: 22px;}
+</style>
+```
+
+## Ao deletar
+O arquivo `\jquerycms\dataClass\dbNoticia.php`, na função **Deletar**, deve possuir estrutura semelhante a:
+```
+$obj = new objNoticia($Conexao);
+$obj->loadByCod($cod);
+
+$exec = parent::Deletar($Conexao, $cod);
+
+$obj->objSeo()->Delete();
+
+
+return $exec;
+```
