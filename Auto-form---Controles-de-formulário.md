@@ -40,7 +40,7 @@ $form->end();
 `$form->start("cadastro", "", "POST");` Inicia um formulário com o name cadastro, com a action em branco e método POST. <br />*O sistema irá identificar que a ação está em branco e preencherá com a url da página atual.
 
 `$form->text("Preencha ao lado", 'valor', $valor, 1);` Adiciona um controle de type text, com o label Preencha ao lado, name valor, value da variável $valor, e 1 significa que é requerido. <br />
-*Veja no item [Lista de validações](#lista-de-validaes) as validações permitidas
+*Veja no item [Lista de validações](https://github.com/joaoverissimo/jquery-cms-2/wiki/Auto-form---Controles-de-formul%C3%A1rio#lista-de-validaes) as validações permitidas
 
 `$form->send_cancel("Salvar");` Adiciona um button do tipo submit com o texto Salvar.
 
