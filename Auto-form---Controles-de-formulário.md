@@ -76,7 +76,7 @@ $label e $name são obrigatórios;
 $value e $validate são opcionais e repsectivamente representam o value e o tipo de validação;
 Alguns outros parametros podem ser adicionados de acordo com o controle (como por exemplo o selectDb);
 $span retorna um span, pode ser usado como uma dica, ou explicação sobre o campo;
-$add um array que permite "inserir" html na estrutura padrão dos controles.
+$add um array que permite "inserir" html na estrutura padrão dos controles [Veja mais sobre a array add](https://github.com/joaoverissimo/jquery-cms-2/wiki/Auto-form---ArrayAdd).
 
 ## Controles Básicos
 
@@ -91,6 +91,25 @@ Input com type password
 ```
 $form->textPassword("Label", 'name_input', $valor, 0);
 ```
+
+### Checkbox
+Cria um input checkbox:
+```
+$form->checkbox("Label", 'name_input', $valor, 0);
+```
+
+### Textarea
+Cria um textarea:
+```
+$form->textarea("Label", 'name_input', $valor, 0);
+```
+
+### Hidden
+Cria um input hidden:
+```
+$form->hidden("name_input", $valor);
+```
+Não possui label, validação e span.
 
 ### Url
 Campo com máscara de url (incluirá automaticamente o http:// afim de facilitar a validação)
@@ -109,8 +128,54 @@ Cria um controle select com options/values passados através de uma string separ
 ```
 $form->select("Label", 'name_input', $valor, 0, "1,2,3", "Sim, Não, Talvez");
 ```
-`"1,2,3"` São os values das options
+`"1,2,3"` São os values das options <br />
 `"Sim, Não, Talvez"` O texto das options
+
+Exemplo:
+```
+<select id='name_input' name='name_input' class=' '  >
+  <option value='1'>Sim</option>
+  <option value='2'>Não</option>
+  <option value='3'>Talvez</option>
+</select>
+```
+
+### selectDb
+Este controle cria um select buscando no banco de dados, para isso, é necessário escolher a tabela, o campo 1 e campo 2:
+```
+//$form->selectDb($label, $name, $value, $validate, $Conexao, $tabela, $campo1Val, $campo2Txt, $where, $orderBy);
+$form->selectDb("Label", 'name_input', $valor, 0, $Conexao, "categoria", "cod", "titulo");
+```
+
+Opcionalmente pode-se enviar um dataFilter e um DataOrder:
+```
+$where = new dataFilter(dbCategoria::_cod, 3, dataFilter::op_minorquals);
+$orderBy = new dataOrder(dbCategoria::_titulo, "ASC");
+$form->selectDb("Label", 'name_input', $valor, 0, $Conexao, "categoria", "cod", "titulo", $where, $orderBy);
+```
+
+O exemplo acima retorna um select com filtradas pelo **cod maior igual 3** e **ordenadas pelo titulo**. Leia sobre [DataFilter](https://github.com/joaoverissimo/jquery-cms-2/wiki/DataFilter) e [DataOrder](https://github.com/joaoverissimo/jquery-cms-2/wiki/DataOrder).
+
+### File
+Cria um input do tipo file:
+```
+$form->file("Label", 'name_input', null, 1);
+```
+
+Em especial o file possui valor null e normalmente são requeridos.
+
+### FileImagems
+Cria um input para o envio de uma jqueryimage.
+```
+https://github.com/joaoverissimo/jquery-cms-2/wiki/Jquery-Image
+```
+Saiba mais sobre a [Jquery Image](https://github.com/joaoverissimo/jquery-cms-2/wiki/Jquery-Image).
+
+### Telefone
+Cria um controle para telefone. Formato DDD + NUM. Não foi adicionada muitas validações para permitir flexibilidade do controle.
+```
+$form->telefone("Label", 'name_input', "48-12340000", 0);
+```
 
 ## Estilização
 
