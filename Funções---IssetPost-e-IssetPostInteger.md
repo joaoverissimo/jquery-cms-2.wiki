@@ -1,3 +1,5 @@
+Essas funções evitam erros caso o post não contenha a key desejada
+
 ## issetpost 
 A função issetpost retorna o valor de uma key da superglobal $_POST. Por exemplo:
 
