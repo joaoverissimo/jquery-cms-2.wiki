@@ -98,6 +98,8 @@ Cria um input checkbox:
 $form->checkbox("Label", 'name_input', $valor, 0);
 ```
 
+Veja como receber o post de um checkbox através de [IssetPostInteger](https://github.com/joaoverissimo/jquery-cms-2/wiki/Fun%C3%A7%C3%B5es---IssetPost-e-IssetPostInteger#issetpostinteger)
+
 ### Textarea
 Cria um textarea:
 ```
