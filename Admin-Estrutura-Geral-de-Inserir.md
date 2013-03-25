@@ -1,14 +1,5 @@
 O gerador de código irá criar a seguinte estrutura para os formulários inserir.
 Tomemos como exemplo a tabela Categoria que possui apenas cod (int primary auto-increment) e titulo (var char 255).
-```
-<?php
-//REQUIRE E CONEXÃO
-require_once '../../jquerycms/config.php';
-require_once '../lib/admin.php';
-$msg = "";
-```
-
-Inicia a página, requere o config e as funções do admin. Também define uma $msg para o caso de desejarmos enviar algum texto ao administrador.
 
 ```
 $registro = new objCategoria($Conexao);
@@ -46,9 +37,9 @@ Se foi salvo e o tema não é braco (usado para modais) redireciona para index.p
 ```
 //FORM
 $form = new autoform2();
-
 //[..]
-
+$form->text(__('categoria.titulo'), 'titulo', $registro->getTitulo(), 1);
+//[..]
 $form->end();
 ?>
 ```
@@ -67,7 +58,7 @@ Veja mais sobre [Auto form](https://github.com/joaoverissimo/jquery-cms-2/wiki/A
 <?php echo $form->getHead(); ?>
 ```
 
-Inicia um documento html, define o titulo da página, inclui o arquivo de cabeçalho e obtêm o cabeçalho do formulário.
+Obtêm o cabeçalho do formulário.
 
 ```
 <?php echo $msg; ?>
