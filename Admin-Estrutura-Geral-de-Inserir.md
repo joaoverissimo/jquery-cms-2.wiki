@@ -33,8 +33,12 @@ if (count($_POST) > 0) {
         $msg = fEnd_MsgString("Ocorreram problemas ao inserir o registro.", 'error', $exc->getMessage());
     }
 }
+```
 
-    
+O post está posicionado propositalmente acima da criação do formulário. Isso permite persistir os dados dos controles do formulário caso não seja possível salvar.
+
+`$registro->setTitulo(issetpost('titulo'));` Define o Titulo de `$registro` através do valor do `$_POST['titulo']`, a função usada [IssetPost](https://github.com/joaoverissimo/jquery-cms-2/wiki/Fun%C3%A7%C3%B5es---IssetPost-e-IssetPostInteger).
+```
 //FORM
 $form = new autoform2();
 $form->start("cadastro","","POST");
