@@ -111,13 +111,7 @@ $form->select("Label", 'name_input', $valor, 0, "1,2,3", "Sim, Não, Talvez");
 ```
 `"1,2,3"` São os values das options
 `"Sim, Não, Talvez"` O texto das options
-```
-<select id='name_input' name='name_input' class=' '  >
-		<option value='1'>Sim</option>
-		<option value='2'>Não</option>
-		<option value='3'>Talvez</option>
-		</select>
-```
+
 ## Estilização
 
 ### Fieldset
