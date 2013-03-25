@@ -177,6 +177,78 @@ Cria um controle para telefone. Formato DDD + NUM. Não foi adicionada muitas va
 $form->telefone("Label", 'name_input', "48-12340000", 0);
 ```
 
+### Data
+Cria um controle com mascara para data:
+```
+$form->data("Label", 'name_input', $valor, 10);
+```
+Detalhe que a validação é 10, ou seja, data requerida.
+
+### Datatime
+```
+$form->datatime("Label", 'name_input', $valor, 12);
+```
+Detalhe que a validação é 12, ou seja, datatime requerido.
+
+### Calendario
+Cria um input com um pequeno calendario.
+```
+$form->calendario("Label", 'name_input', $valor, 10);
+```
+
+### Capcha
+Veja em [Auto form Capcha](https://github.com/joaoverissimo/jquery-cms-2/wiki/Auto-form-Capcha).
+
+### fckEditor
+Cria um editor do estilo ckEditor.
+```
+$form->fckEditor("Label", 'name_input', $valor, 1);
+```
+
+## Funções úteis
+
+### send
+Cria um botão submit, opcionalmente um botão reset:
+```
+$form->send("Salvar");
+```
+
+### send_cancel
+Cria um botão submit, opcionalmente um link ao cancelar:
+```
+$form->send_cancel("Salvar", "index.php", "", "Retornar para index");
+```
+
+### insertHtml
+Insere html ao formulário
+```
+$form->insertHtml("<p>Preencha o formulário abaixo</p>");
+//$form->text("Label", 'name_input', $valor, 0);
+```
+
+### LabelControlGroup
+Cria um ControlGroup - div especial para formulários no bootstrap:
+```
+LabelControlGroup($label, $htmlInnerCtrl);
+```
+
+Exemplo de uso:
+```
+$form->insertHtml(autoform2::LabelControlGroup("Tipo de usuário", "Administrador <i style='font-size: x-small'>* somente leitura</i>"));
+//$form->text("Label", 'name_input', $valor, 0);
+```
+
+Renderizará:
+```
+<div class='control-group'>
+  <label class='control-label '>Tipo de usuário: </label>
+  <div class='controls '>
+      Administrador 
+      <i style='font-size: x-small'>* somente leitura</i>
+  </div>
+</div>
+```
+
 ## Estilização
 
 ### Fieldset
