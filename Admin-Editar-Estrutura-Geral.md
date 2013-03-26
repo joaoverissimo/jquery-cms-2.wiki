@@ -36,12 +36,6 @@ if (count($_POST) > 0) {
 
 O processo é idêntico ao de inserir, isso deve-se ao uso de objetos que permite `$obj->setCampo` e de `$obj->Save()`.
 
-`$registro->setTitulo(issetpost('titulo'));` Define o Titulo de `$registro` através do valor do `$_POST['titulo']`, a função usada [IssetPost](https://github.com/joaoverissimo/jquery-cms-2/wiki/Fun%C3%A7%C3%B5es---IssetPost-e-IssetPostInteger).
-
-`$exec = $registro->Save();` Tenta salvar o `$registro` e retorna o resultado para `$exec`.
-
-Se foi salvo e o tema não é braco (usado para modais) redireciona para index.php. Caso tema seja branco, exibe uma `$msg`. Caso tenha ocorrido algum erro, informa o erro na `$msg`.
-
 ```
 //FORM
 $form = new autoform2();
@@ -52,39 +46,26 @@ $form->end();
 ?>
 ```
 
-Cria um formulário com um controle de texto de titulo "titulo" e valor `$registro->getTitulo()`. 
-
-O label é definido pela função de internacionalização [função __("key");](https://github.com/joaoverissimo/jquery-cms-2/wiki/Suporte-Multi-Idiomas#a-funo-__key).
-
-O name do controle é o mesmo usado no issetpost.
-
-Veja sobre [DataObj Estrutura Geral](https://github.com/joaoverissimo/jquery-cms-2/wiki/DataObj-Estrutura-Geral).
+Observe que o valor do campo é recebido através de `$registro->getTitulo()`. 
 
 Veja mais sobre [Auto form](https://github.com/joaoverissimo/jquery-cms-2/wiki/Auto-form)
 
-```
-<?php echo $form->getHead(); ?>
-```
-
-Obtêm o cabeçalho do formulário.
-
-```
-<?php echo $msg; ?>
-<?php echo $form->getForm(); ?>
-```
-
-Imprime a $msg, e o formulário.
+O resto da página torna-se muito semelhante a inserir.
 
 ## O código completo da página criada:
 ```
 <?php
-//REQUIRE E CONEXÃO
+//REQUIRE e VALIDA PÁGINA
 require_once '../../jquerycms/config.php';
 require_once '../lib/admin.php';
+
 $msg = "";
+Fncs_ValidaQueryString("cod", "index.php");
 
-$registro = new objCategoria($Conexao);
-
+//CONEXÃO E VALORES
+$registro = new objCategoria($Conexao, true);
+$registro->loadByCod($_GET["cod"]);
+    
 //POST
 if (count($_POST) > 0) {
     $registro->setTitulo(issetpost('titulo'));
@@ -95,14 +76,13 @@ if (count($_POST) > 0) {
         if ($exec && $adm_tema != 'branco') {
             header("Location: index.php");
         } else {
-            $msg = fEnd_MsgString("O registro foi inserido.$fEnd_closeTheIFrameImDone", 'success');
+            $msg = fEnd_MsgString("O registro foi salvo.$fEnd_closeTheIFrameImDone", 'success');
         }
     } catch (jquerycmsException $exc) {
         $msg = fEnd_MsgString("Ocorreram problemas ao inserir o registro.", 'error', $exc->getMessage());
     }
 }
 
-    
 //FORM
 $form = new autoform2();
 $form->start("cadastro","","POST");
@@ -115,7 +95,7 @@ $form->end();
 ?><!DOCTYPE HTML>
 <html>
     <head>
-        <title><?php echo __('table_categoria');?> - Inserir</title>
+        <title><?php echo __('table_categoria');?> - Editar</title>
 
         <?php include '../lib/masterpage/head.php'; ?>
         <?php echo $form->getHead(); ?>
@@ -126,7 +106,7 @@ $form->end();
         <div class="main">
             <div class="inner">
                 <div class="page-header">
-                    <h3><?php echo __('table_categoria');?> <small>Inserir</small></h3>
+                    <h3><?php echo __('table_categoria');?> <small>Editar</small></h3>
                 </div>
                 
                 <?php echo $msg; ?>
