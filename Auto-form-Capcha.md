@@ -1,32 +1,85 @@
-function capchaField($label = "", $add = '') {
-        $add = $this->retornarAddArray($add, "add, class, labelclass, precontrol, poscontrol, divcontrolsclass, spanclass, maxlength, type");
+Para trabalhar com capcha o autoform possui um recurso próprio de capchas.
 
-        if (!$label) {
-            $label = "Letras de segurança";
-        }
+```
+$msg = "";
+```
 
-        $name = "capchaField";
+Cria-se uma mensagem com o valor vazio. Ela irá receber a mensagem de erro caso as letras não coincidam.
 
-        $s = $this->FieldIn();
-        $s .= "\n\t\t<label class='control-label {$add['labelclass']}' for='$name'>$label: </label>";
-        $validateString = $this->retornarValidate(1);
-        $s .= "\n\t\t<div class='controls {$add['divcontrolsclass']}'>{$add['precontrol']}";
-        $s .= "\n\t\t\t<input type='text' id='$name' name='$name' class='$validateString {$add['class']}' placeholder='$label' {$add['add']} {$add['maxlength']}  /> ";
-        $s .= "\n\t\t\t<br /><img src='/jquerycms/lib/autoform2/capcha/captcha.php?l=150&a=50&tf=20&ql=5' alt='$name'>";
-        $s .= "{$add['poscontrol']}\n\t\t";
-        $s .= "</div>";
-        $s .= $this->FieldOut();
-        $this->formOut .= $s;
+```
+//$form = new autoform2();
+//$form->start("cadastro", "", "POST");
+
+//$form->text("Seu e-mail", "email", $value, 4);
+$form->capchaField();
+//[..]
+```
+
+Adiciona o capcha ao formulário.
+
+```
+<?php echo $msg; ?>
+```
+
+Imprime a mensagem na tela.
+
+```
+//POST
+if (count($_POST) > 0) {
+    if (autoform2::capchaValidate()) {
+        //Salve ou faça sua ação aqui...
+    } else {
+        $msg = fEnd_MsgString("Letras de segurança inválidas.", "error");
     }
+}
+```
 
-    public static function capchaValidate() {
-        if (!isset($_SESSION))
-            session_start();
+Faz a validação do capcha, se retornar verdadeiro execute o seu código, caso falso, envia uma mensagem informando que as letras são diferentes.
 
-        if (isset($_POST["capchaField"]) && isset($_SESSION["captcha_palavra"])) {
-            if (strtoupper($_POST["capchaField"]) == strtoupper($_SESSION["captcha_palavra"]))
-                return true;
-        }
+## Um exemplo completo
 
-        return false;
+```
+<?php
+require_once 'jquerycms/config.php';
+
+$msg = "";
+$value = "";
+
+//POST
+if (count($_POST) > 0) {
+    if (autoform2::capchaValidate()) {
+        $value = $_POST["email"];
+
+        //Salve ou faça sua ação aqui...
+        
+        $msg = fEnd_MsgString("O registro foi salvo com sucesso.", "success");
+    } else {
+        $msg = fEnd_MsgString("Letras de segurança inválidas.", "error");
     }
+}
+
+$form = new autoform2();
+$form->start("cadastro", "", "POST");
+
+$form->text("Seu e-mail", "email", $value, 4);
+$form->capchaField();
+
+$form->send("Enviar");
+$form->end();
+?><!DOCTYPE HTML>
+<html>
+    <head>
+        <link href="/jquerycms/js/bootstrap/css/bootstrap.min.css" rel="stylesheet" media="screen">
+        <script type='text/javascript' src='/jquerycms/js/jquery-1.6.2.min.js'></script>
+        <script src="/jquerycms/js/bootstrap/js/bootstrap.min.js"></script>
+
+        <?php echo $form->getHead(); ?>
+
+    </head>
+    <body>  
+
+        <?php echo $msg; ?>
+        <?php echo $form->getForm(); ?>
+    </body>
+</html>
+```
