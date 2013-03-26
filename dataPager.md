@@ -70,7 +70,7 @@ Imprime o paginador.
 
 Caso a sua página possua a url reescrita, pode-se definir a linkTemplate do paginador. Por exemplo se a sua url for:
 
-> http://.../categoria/pagina/1
+> http://.../categoria/pagina/1 <br />
 > http://.../categoria/pagina/2
 
 Basta definir: `$pager->linkTemplate = "/categoria/pagina/[page]";`. Exemplo:
