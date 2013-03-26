@@ -66,3 +66,7 @@ De forma semelhante aos objetos, é prestado suporte a associações entre objet
 ```
 
 Informe parenteses somente para funções que possuam parâmetros. Por exemplo, para obter o código da imagem: `objImagem->getImagem`, não é necessário `()` ao final, pois não possui parâmetros.
+
+## Considerações importantes
+
+O recurso de template foi projetado para o admin, no front-end espera-se que se use as [Boas práticas para front end](https://github.com/joaoverissimo/jquery-cms-2/wiki/Boas-pr%C3%A1ticas-para-front-end). Portanto não tem-se por objetivo substituir o uso de consagrados sistemas de templates no php.
