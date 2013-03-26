@@ -1,4 +1,4 @@
-Aqui um exemplo simples de como usar o autoform tabs:
+O boostrap possui um recurso muito útil para abas. Aqui um exemplo simples de como usar o autoform tabs:
 
 ```
 
