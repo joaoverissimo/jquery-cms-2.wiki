@@ -21,7 +21,7 @@ Estrutura da wiki:
 * [dataOrder](https://github.com/joaoverissimo/jquery-cms-2/wiki/DataOrder)
 * [dataPager](https://github.com/joaoverissimo/jquery-cms-2/wiki/dataPager)
 * [Templates](https://github.com/joaoverissimo/jquery-cms-2/wiki/Templates)
-
+* [Alterações e sobrescrições](https://github.com/joaoverissimo/jquery-cms-2/wiki/DataClass-Altera%C3%A7%C3%B5es-e-sobrescri%C3%A7%C3%B5es)
 # Data Obj
 
 * [dataObj](https://github.com/joaoverissimo/jquery-cms-2/wiki/DataObj-Estrutura-Geral)
