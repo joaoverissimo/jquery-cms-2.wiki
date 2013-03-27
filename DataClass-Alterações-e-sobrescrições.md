@@ -76,4 +76,4 @@ A função que permite inserir diretamente ao banco de dados.
 dbCategoria::Inserir($Conexao, $titulo);
 ```
 
-Não recomendamos o uso direto, prefira fazer inserções através de objetos. Ela tem bastante utilidade para que seja sobrescrita. 
+Não recomendamos o uso direto, prefira fazer inserções através de objetos. Ela tem bastante utilidade para que seja sobrescrita. [DataClass Alterações e sobrescrições](https://github.com/joaoverissimo/jquery-cms-2/wiki/DataClass-Altera%C3%A7%C3%B5es-e-sobrescri%C3%A7%C3%B5es)
