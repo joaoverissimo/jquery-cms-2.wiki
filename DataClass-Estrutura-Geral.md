@@ -172,6 +172,10 @@ Array
 
 Como vantagem para usar o ObjsList é que será possível acessar aos objetos associados. Veja mais em [DataObj](https://github.com/joaoverissimo/jquery-cms-2/wiki/DataObj-Estrutura-Geral).
 
+# ListarLeft e ObjsListLeft
+
+Estes métodos executam o select usando leftjoin com todas as tabelas relacionadas por foreign key, por isso retornam arrays ou objetos completos. Veja em [LoadByCod e LoadLeftByCod](https://github.com/joaoverissimo/jquery-cms-2/wiki/DataObj-Estrutura-Geral#loadbycod-e-loadleftbycod).
+
 ## Parâmetros opcionais 
 
 Observe que os parâmetros são os mesmos:
