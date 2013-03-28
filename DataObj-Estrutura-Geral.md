@@ -136,3 +136,5 @@ Permite que seja usado os métodos de template ao objeto:
 echo $objCategoria->getHtmlTemplateString("<span><b>getCod</b> - getTitulo</span>");
 //<span><b>158</b> - categoria atualizada</span>
 ```
+
+Veja mais sobre [Templates](https://github.com/joaoverissimo/jquery-cms-2/wiki/Templates). As templates são um recurso para pequenas e simples operações, para front end veja [Boas práticas para front end](https://github.com/joaoverissimo/jquery-cms-2/wiki/Boas-pr%C3%A1ticas-para-front-end).
