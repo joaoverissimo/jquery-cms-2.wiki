@@ -53,3 +53,51 @@ Sempre prefira usar nos seguintes exemplos:
 ```
 
 Isso facilita bastante a leitura do código, sem contar que permite a auto identação do código **Shift + Alt + F** no netbeans.
+
+# Exemplo do página completa
+
+```
+<?php
+require_once 'jquerycms/config.php';
+
+if (!isset($_REQUEST['cod'])) {
+    header("Location: categoria.php");
+}
+
+$obj = new objCategoria($Conexao);
+$obj->loadByCod($_REQUEST['cod']);
+?><!DOCTYPE HTML>
+<html>
+    <head>
+        <title><?php echo __('table_categoria'); ?> - # <?php echo $obj->getCod(); ?></title>
+
+        <?php include 'masterpage/head.php'; ?>
+    </head>
+    <body>        
+        <?php include 'masterpage/header.php'; ?>
+
+        <div class="container">
+            <section id="lista">
+                <div class="page-header">
+                    <h1><?php echo __('table_categoria'); ?> <small>Detalhes</small></h1>
+                </div>
+
+                <ul class="jquerydetalhe">
+                    <li>
+                        <h3><?php echo __('categoria.cod'); ?> </h3>
+                        <p><?php echo $obj->getCod(); ?></p>
+                    </li>
+                    <li>
+                        <h3><?php echo __('categoria.titulo'); ?> </h3>
+                        <p><?php echo $obj->getTitulo(); ?></p>
+                    </li>                    
+                </ul>
+
+                <div class="clearfix"></div>
+            </section>
+
+            <?php include 'masterpage/footer.php'; ?>
+        </div>
+    </body>
+</html>
+```
