@@ -1,2 +1,69 @@
 O uso dos objetos são muito intuitivos, porem possuem estruturas variáveis de acordo com os campos da tabela.
 
+## New obj - Criando uma instância
+
+O mais comum para instanciar um novo objeto:
+
+```
+$objCategoria = new objCategoria($Conexao);
+$objCategoria->loadByCod(1);
+```
+
+O objeto possui a estrutura de campos da tabela:
+
+```
+echo $objCategoria->getCod();
+//1
+echo $objCategoria->getTitulo();
+//Novidades
+```
+
+As relações do banco de dados são espelhadas em objetos associados, estes sempre com o prefixo **obj**. Portanto alguns exemplos de código:
+
+```
+echo $objNoticia->getCod();
+//157
+echo $objNoticia->getCategoria();
+//1
+echo $objNoticia->objCategoria->getTitulo();
+//Novidades
+```
+
+## LoadByCod e LoadLeftByCod
+
+Por possuir objetos associados, existem dois métodos de carregamento do objeto. O primeiro **LoadByCod** realiza um Lazy Load (Carregamento preguiçoso), ou seja, quando for acessar um objeto associado busca ao banco de dados, gera uma instância e devolve o objeto.
+
+O segundo método **LoadLeftByCod** instância o objeto através de uma consulta left join no banco de dados. Portanto os objetos associados diretamente com a tabela irão possuir apenas uma conexão ao banco de dados.
+
+Como principal diferença é que o primeiro método é mais rápido, desde que, você não use nenhuma das associações. Supondo que temos um pequeno portal, com as tabelas: empresa, categoria, noticia. 
+
+* [empresa] cod, nome
+* [categoria] cod, **empresa**, titulo
+* [noticia] cod, **categoria**, titulo, descricao
+
+<table><tr>
+<td>$objNoticia->loadByCod</td>
+<td>$objNoticia->loadLeftByCod</td>
+</tr><tr><td>
+```
+$objNoticia->getCod();
+//1 acessos ao db
+
+$objNoticia->objCategoria->getTitulo();
+//2 acessos ao db
+
+$objNoticia->objCategoria->objEmpresa->getNome();
+//3 acessos ao db
+```
+</td><td>
+```
+$objNoticia->getCod();
+//1 acessos ao db
+
+$objNoticia->objCategoria->getTitulo();
+//1 acessos ao db
+
+$objNoticia->objCategoria->objEmpresa->getNome();
+//2 acessos ao db
+```
+</td></tr></table>
