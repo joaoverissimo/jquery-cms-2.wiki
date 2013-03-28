@@ -118,3 +118,21 @@ try {
     echo "Ocorreram problemas ao inserir o registro. <br /> {$exc->getMessage()}";
 }
 ```
+
+## Delete
+
+O método delete irá executar um sql delete. Poderão ser realizadas deletes em objetos associados. Exemplos:
+
+```
+$objNoticia->Delete();
+$objNoticia->objCategoria()->Delete();
+```
+
+## GetHtmlTemplateString e GetHtmlTemplateFile
+
+Permite que seja usado os métodos de template ao objeto:
+
+```
+echo $objCategoria->getHtmlTemplateString("<span><b>getCod</b> - getTitulo</span>");
+//<span><b>158</b> - categoria atualizada</span>
+```
