@@ -100,7 +100,7 @@ $registro->objMapa()->getGmapsStreetView($height, $addJsMapsApi);
 
 ## Alterando o mapa via jquery
 
-Simulando que tenhamos um campo cidade, e um mapa. Ao alterar o campo cidade o mapa deve refletir a cidade:
+Simulando que tenhamos um campo estado e cidade, e um mapa. Ao alterar o campo cidade o mapa deve refletir a cidade:
 
 O controle: 
 
