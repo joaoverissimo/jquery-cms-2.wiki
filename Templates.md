@@ -61,7 +61,7 @@ De forma semelhante aos objetos, é prestado suporte a associações entre objet
 
 ```
 <repeat>
-    getCod - getTitulo - objImagem->getSrc(100, 70, 1)<hr />
+    objImagem->getSrc(100, 70, 1)<hr />
 </repeat>
 ```
 
