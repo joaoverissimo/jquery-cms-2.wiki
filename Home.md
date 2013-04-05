@@ -33,6 +33,7 @@ Estrutura da wiki:
 
 #Outras páginas
 
+* [Guia de etapas para admin](https://github.com/joaoverissimo/jquery-cms-2/wiki/Guia-de-etapas-para-admin)
 * [Funções IssetPost e IssetPostInteger](https://github.com/joaoverissimo/jquery-cms-2/wiki/Fun%C3%A7%C3%B5es---IssetPost-e-IssetPostInteger)
 * [Suporte Multi Idiomas](https://github.com/joaoverissimo/jquery-cms-2/wiki/Suporte-Multi-Idiomas)
 * [Usando o sistema de Cache](https://github.com/joaoverissimo/jquery-cms-2/wiki/Usando-o-sistema-de-Cache)
