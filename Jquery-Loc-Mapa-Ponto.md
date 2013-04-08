@@ -114,15 +114,22 @@ Em js:
 ```
         <script>
             $(document).ready(function(){
-                $("#localizacao_cidade").change(function(){
-                    var cidade = $("#localizacao_cidade option:selected").text();                
-                    var estado = $("#localizacao_estado option:selected").text();
-                    var locmapaaddress = cidade + ' - ' + estado + ', Brasil';
+                $('#ctrlloc_numero').change(function(){
+                    var cidade = $("#ctrlloc_cidade option:selected").text();                
+                    var estado = $("#ctrlloc_estado option:selected").text();
+                    var bairro = $("#ctrlloc_bairro option:selected").text();
+                    var rua = $("#ctrlloc_rua").val();
+                    var numero = $('#ctrlloc_numero').val();
+                    
+                    //rua nome, 5 - Canasvieiras, Florianópolis - SC, Brasil                    
+                    var locmapaaddress = rua + ',' + numero + '-' + bairro + ', ' + cidade + ' - ' + estado + ', Brasil';
                     var locmapageocoder = new google.maps.Geocoder();
                     locmapageocoder.geocode( { 'address': locmapaaddress}, function(results, status) {
                         if (status == google.maps.GeocoderStatus.OK) {
                             locmapamap.setCenter(results[0].geometry.location);
                             locmapamarker.setPosition(results[0].geometry.location);
+                            locmapapanorama.setPosition(results[0].geometry.location);
+                            
                             $('#locmapalat').val(results[0].geometry.location.lat());
                             $('#locmapalng').val(results[0].geometry.location.lng());
                         }
