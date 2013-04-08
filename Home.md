@@ -30,7 +30,7 @@ Estrutura da wiki:
 
 * [Jquery Image](https://github.com/joaoverissimo/jquery-cms-2/wiki/Jquery-Image)
 * [Jquery Seo](https://github.com/joaoverissimo/jquery-cms-2/wiki/JquerySeo---Objeto-para-otimiza%C3%A7%C3%A3o-de-buscas)
-
+* [Jquery Locmapa Ponto] (https://github.com/joaoverissimo/jquery-cms-2/wiki/Jquery-Loc-Mapa-Ponto)
 #Outras páginas
 
 * [Guia de etapas para admin](https://github.com/joaoverissimo/jquery-cms-2/wiki/Guia-de-etapas-para-admin)
