@@ -1,5 +1,10 @@
 Estrutura da wiki:
 
+#Os primeiros passos
+
+Este vídeo demonstrará os recursos do jQueryCms:
+[Recursos após instalação](http://www.youtube.com/watch?v=HARofjn9G8Q)
+
 # Admin
 
 * [Index](https://github.com/joaoverissimo/jquery-cms-2/wiki/Admin-Index-Estrutura-Geral)
