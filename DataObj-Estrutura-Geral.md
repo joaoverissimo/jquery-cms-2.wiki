@@ -1,5 +1,7 @@
 O uso dos objetos são muito intuitivos, porem possuem estruturas variáveis de acordo com os campos da tabela.
 
+Veja neste vídeo como usar o dataObj [Objetos](http://www.youtube.com/watch?v=345gjmbJxHM)
+
 ## New obj - Criando uma instância
 
 O mais comum para instanciar um novo objeto:
