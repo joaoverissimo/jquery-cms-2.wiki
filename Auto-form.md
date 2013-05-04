@@ -1,6 +1,8 @@
 # Autoform 2
 O autoform2 é o sistema de formulários do Jquery cms, ele controla via servidor os formulários.
 
+Um vídeo demonstrando os seus recursos: [vídeo auto-form2](http://www.youtube.com/watch?v=RlbVLpiEz_0)
+
 ## Um formulário simples:
 
 ```
