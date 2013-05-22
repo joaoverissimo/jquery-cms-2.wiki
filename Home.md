@@ -25,6 +25,7 @@ Estrutura da wiki:
 # Data Obj
 
 * [dataObj](https://github.com/joaoverissimo/jquery-cms-2/wiki/DataObj-Estrutura-Geral)
+* [Funções Comuns](https://github.com/joaoverissimo/jquery-cms-2/wiki/Funcoes-Comuns)
 
 # Componentes prontos
 
