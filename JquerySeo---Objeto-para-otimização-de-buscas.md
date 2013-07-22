@@ -120,3 +120,8 @@ $obj->objSeo()->Delete();
 
 return $exec;
 ```
+
+## Obtem o controle de busca
+```
+<?php echo CtrlJquerySeoBusca::getCtrl('busca', ''); ?>
+```
