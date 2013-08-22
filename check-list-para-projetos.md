@@ -1,3 +1,3 @@
 ## Não esquecer de:
-* Verificar campos com ordem
-* Verificar campos com objseo
+* Verificar entidades que precisam ser ordenadas;
+* Verificar entidades que precisam do objseo
